@@ -1,737 +1,281 @@
----
-// Astro component for Poorya Zaremoodi's portfolio
----
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Poorya Zaremoodi - Senior Principal Applied Scientist specializing in AI and Machine Learning">
-    <meta name="author" content="Poorya Zaremoodi">
-    <title>Poorya Zaremoodi, PhD - AI Leader</title>
-    <link rel="icon" type="image/png" href="/img/fav.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Poorya Zaremoodi, Lead Principal AI Engineer. LLM agents and GenAI systems.">
+<meta name="author" content="Poorya Zaremoodi">
+<link rel="icon" type="image/png" href="/img/logo.png">
+<title>Poorya Zaremoodi, PhD · Lead Principal AI Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-119192057-1"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'UA-119192057-1');
+</script>
+<style>
+  :root {
+    --bg: #fbfbfa;
+    --surface: #ffffff;
+    --text: #1c1f23;
+    --muted: #5b626b;
+    --faint: #8a9099;
+    --line: #e4e5e3;
+    --accent: #1f5f6b;
+    --accent-soft: #e8f0f1;
+  }
+  :root[data-theme="dark"] {
+    --bg: #121416;
+    --surface: #181b1e;
+    --text: #e6e8ea;
+    --muted: #a3a9b0;
+    --faint: #767d85;
+    --line: #2a2e32;
+    --accent: #7fb8c2;
+    --accent-soft: #1c2b2e;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-    <!-- Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-119192057-1"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'UA-119192057-1');
-    </script>
+  /* Top bar */
+  .topbar { display: flex; justify-content: flex-end; padding: 20px 0 0; }
+  .theme-toggle {
+    font: inherit; font-size: 13px; color: var(--muted);
+    background: transparent; border: 1px solid var(--line); border-radius: 6px;
+    padding: 4px 10px; cursor: pointer;
+  }
+  .theme-toggle:hover { color: var(--text); border-color: var(--faint); }
+
+  /* Header */
+  header { padding: 48px 0 44px; border-bottom: 1px solid var(--line); }
+  h1 { font-size: 34px; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 10px; }
+  .role { font-size: 18px; font-weight: 500; color: var(--text); margin: 0 0 4px; }
+  .org { font-size: 15px; color: var(--muted); margin: 0 0 18px; }
+  .summary { font-size: 16px; color: var(--muted); margin: 0 0 22px; max-width: 620px; }
+  .links { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; }
+  .links a { color: var(--accent); font-weight: 500; }
+
+  /* Sections */
+  section { padding: 44px 0; border-bottom: 1px solid var(--line); }
+  h2 {
+    font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--faint); margin: 0 0 24px;
+  }
+
+  /* Selected work */
+  .work { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .item { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px; }
+  .item .metric { font-size: 22px; font-weight: 700; letter-spacing: -0.015em; color: var(--accent); line-height: 1.25; margin: 0 0 6px; }
+  .item h3 { font-size: 15px; font-weight: 600; margin: 0 0 6px; }
+  .item p { font-size: 14px; color: var(--muted); margin: 0; line-height: 1.55; }
+
+  /* Expertise */
+  .skills { display: grid; grid-template-columns: 200px 1fr; gap: 14px 24px; margin: 0; }
+  .skills dt { font-weight: 600; font-size: 15px; }
+  .skills dd { margin: 0; color: var(--muted); font-size: 15px; }
+
+  /* Timeline */
+  .timeline { list-style: none; margin: 0; padding: 0; }
+  .timeline li {
+    display: grid; grid-template-columns: 170px 1fr; gap: 24px;
+    padding: 16px 0; border-top: 1px solid var(--line);
+  }
+  .timeline li:first-child { border-top: 0; padding-top: 0; }
+  .timeline .dates { font-size: 14px; color: var(--faint); padding-top: 2px; white-space: nowrap; }
+  .timeline h3 { font-size: 16px; font-weight: 600; margin: 0; }
+  .timeline .where { font-size: 14px; color: var(--muted); margin: 0 0 4px; }
+  .timeline p.desc { font-size: 15px; color: var(--muted); margin: 2px 0 0; }
+
+  /* Patents */
+  .pubs { list-style: none; margin: 0; padding: 0; }
+  .pubs li { padding: 10px 0; border-top: 1px solid var(--line); font-size: 16px; }
+  .pubs li:first-child { border-top: 0; padding-top: 0; }
+
+  /* Footer */
+  footer { padding: 28px 0 40px; display: flex; justify-content: space-between; font-size: 14px; color: var(--faint); }
+
+  @media (max-width: 600px) {
+    .wrap { padding: 0 20px; }
+    header { padding: 32px 0 36px; }
+    h1 { font-size: 28px; }
+    .role { font-size: 17px; }
+    section { padding: 36px 0; }
+    .work { grid-template-columns: 1fr; }
+    .skills { grid-template-columns: 1fr; gap: 4px; }
+    .skills dd { margin-bottom: 14px; }
+    .timeline li { grid-template-columns: 1fr; gap: 2px; }
+    footer { flex-direction: column; gap: 4px; }
+  }
+</style>
 </head>
 <body>
-    <!-- Animated background grid -->
-    <div class="bg-grid"></div>
+<div class="wrap">
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="container">
-            <div class="hero-badge">
-                <span class="pulse-dot"></span>
-                Available for collaboration
-            </div>
-            <h1 class="hero-title">
-                <span class="gradient-text">Poorya Zaremoodi</span>
-            </h1>
-            <div class="hero-role">Senior Principal Applied Scientist @ Oracle AI</div>
-            <p class="hero-bio">
-                Building the future of enterprise AI with <span class="highlight">generative AI</span>,
-                <span class="highlight">large language models</span>, and <span class="highlight">agentic systems</span>.
-                12+ years turning research into production impact.
-            </p>
+  <div class="topbar">
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">Dark mode</button>
+  </div>
 
-            <!-- Social Links with icons -->
-            <div class="social-links">
-                <a href="https://github.com/pooryapzm" target="_blank" rel="noopener" class="social-link github">
-                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                    GitHub
-                </a>
-                <a href="https://www.linkedin.com/in/pooryazare" target="_blank" rel="noopener" class="social-link linkedin">
-                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-                    LinkedIn
-                </a>
-                <a href="https://scholar.google.com.au/citations?user=e3clInAAAAAJ&hl=en&oi=ao" target="_blank" rel="noopener" class="social-link scholar">
-                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg>
-                    Scholar
-                </a>
-                <a href="https://patents.justia.com/inventor/poorya-zaremoodi" target="_blank" rel="noopener" class="social-link patents">
-                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11zM8 12h8v2H8v-2zm0 4h8v2H8v-2z"/></svg>
-                    Patents
-                </a>
-            </div>
+  <header>
+    <h1>Poorya Zaremoodi, PhD</h1>
+    <p class="role">Lead Principal AI Engineer · LLM Agents and GenAI Systems</p>
+    <p class="org">Oracle Analytics Cloud</p>
+    <p class="summary">14 years in software and AI, the last 6 at Oracle shipping LLM and agent products for healthcare, analytics and cloud AI.</p>
+    <ul class="links">
+      <li><a href="https://www.linkedin.com/in/pooryazare">LinkedIn</a></li>
+      <li><a href="https://scholar.google.com.au/citations?user=e3clInAAAAAJ&hl=en&oi=ao">Google Scholar</a></li>
+      <li><a href="https://patents.justia.com/inventor/poorya-zaremoodi">Patents</a></li>
+      <li><a href="mailto:poorya.zaremoodi@gmail.com">Email</a></li>
+    </ul>
+  </header>
+
+  <main>
+    <section id="work">
+      <h2>Selected work</h2>
+      <div class="work">
+        <div class="item">
+          <p class="metric">Nov 2026</p>
+          <h3>Deep Insights agents in Oracle Analytics Cloud</h3>
+          <p>Agents that run multi-step investigations on governed customer data. They navigate knowledge graphs and ontologies, execute code, and return reports, visualizations and recommended actions.</p>
         </div>
+        <div class="item">
+          <p class="metric">Ranked 1st</p>
+          <h3>DABStep leaderboard</h3>
+          <p>Adyen &amp; Hugging Face benchmark for multi-step data analysis agents, Nov 2025, with a multi-agent system on LangGraph and a self-correction algorithm.</p>
+        </div>
+        <div class="item">
+          <p class="metric">78% → 92%</p>
+          <h3>Oracle Analytics Assistant accuracy</h3>
+          <p>By designing its prompt optimization strategies and retrieval mechanisms.</p>
+        </div>
+        <div class="item">
+          <p class="metric">97% precision · 83% recall</p>
+          <h3>Oracle Health Clinical AI Agent, in production</h3>
+          <p>Ambient clinical documentation, via a multi-stage LLM pipeline for note generation, action item extraction and medical code inference.</p>
+        </div>
+        <div class="item">
+          <p class="metric">Months → days</p>
+          <h3>70B-parameter LLM fine-tuning</h3>
+          <p>Distributed fine-tuning framework on OCI with LoRA, QLoRA and multi-GPU orchestration.</p>
+        </div>
+        <div class="item">
+          <p class="metric">1 day → &lt;1 minute</p>
+          <h3>Reference-free LLM evaluation</h3>
+          <p>Evaluation of medical summaries, at 94% agreement with human evaluators.</p>
+        </div>
+      </div>
     </section>
 
-    <!-- Main Content - Bento Grid Layout -->
-    <main class="container">
-        <div class="bento-grid">
-
-            <!-- Expertise Cards - Spans 2 columns -->
-            <div class="bento-item span-2 expertise-grid">
-                <h2 class="section-title">Core Expertise</h2>
-                <div class="expertise-cards">
-                    <div class="expertise-card genai">
-                        <div class="card-icon">🤖</div>
-                        <h3>Agentic AI</h3>
-                        <p>Architecting enterprise GenAI solutions including AI agents, code assistance, and RAG systems. Expert in agent frameworks and flow-based architectures.</p>
-                        <div class="tech-stack">
-                            <span>Agent Frameworks</span>
-                            <span>RAG</span>
-                            <span>MCP</span>
-                        </div>
-                    </div>
-                    <div class="expertise-card llm">
-                        <div class="card-icon">⚡</div>
-                        <h3>LLM Engineering</h3>
-                        <p>Deep expertise in fine-tuning large language models, prompt engineering, and optimization. Built distributed training frameworks for production deployment.</p>
-                        <div class="tech-stack">
-                            <span>Fine-tuning</span>
-                            <span>Prompt Engineering</span>
-                            <span>Optimization</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Research & Patents Card -->
-            <div class="bento-item stats-card">
-                <div class="stat-badge featured">40+</div>
-                <h3>Patents</h3>
-                <p>AI-related patents in GenAI, LLMs, and deep learning</p>
-                <a href="https://patents.justia.com/inventor/poorya-zaremoodi" target="_blank" class="inline-link">View all patents →</a>
-
-                <div style="margin-top: 32px; padding-top: 32px; border-top: 1px solid var(--border-color);">
-                    <div class="pub-header">
-                        <h3>Publications</h3>
-                        <div class="conference-badges">
-                            <span class="conf-badge">ACL</span>
-                            <span class="conf-badge">NAACL</span>
-                            <span class="conf-badge">EMNLP</span>
-                        </div>
-                    </div>
-                    <p>Research in neural machine translation, multi-task learning, and deep learning architectures.</p>
-                    <a href="https://scholar.google.com.au/citations?user=e3clInAAAAAJ&hl=en&oi=ao" target="_blank" class="inline-link">Google Scholar →</a>
-                </div>
-            </div>
-
-            <!-- About Card -->
-            <div class="bento-item about-card span-2">
-                <h3>Background</h3>
-                <div class="about-content">
-                    <div class="about-item">
-                        <span class="about-icon">🎓</span>
-                        <div>
-                            <strong>PhD in AI</strong>
-                            <p>Monash University & CSIRO Data61</p>
-                        </div>
-                    </div>
-                    <div class="about-item">
-                        <span class="about-icon">💡</span>
-                        <div>
-                            <strong>Philosophy</strong>
-                            <p>"Life is like riding a bicycle" - Keep moving</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Contact Card -->
-            <div class="bento-item contact-card">
-                <h3>Get in Touch</h3>
-                <div class="contact-methods">
-                    <a href="mailto:poorya.zaremoodi@gmail.com" class="contact-method">
-                        <span class="contact-icon">✉️</span>
-                        <div>
-                            <strong>Email</strong>
-                            <p>poorya.zaremoodi@gmail.com</p>
-                        </div>
-                    </a>
-                </div>
-            </div>
-
-        </div>
-    </main>
-
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <div class="footer-content">
-                <p>© {new Date().getFullYear()} Poorya Zaremoodi · Building the future of AI</p>
-                <p class="footer-meta">Last updated November 2025</p>
-            </div>
-        </div>
-    </footer>
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            /* Modern color palette */
-            --bg-primary: #0a0a0f;
-            --bg-secondary: #14141f;
-            --bg-tertiary: #1e1e2e;
-            --accent-cyan: #00d4ff;
-            --accent-purple: #a855f7;
-            --accent-pink: #ec4899;
-            --accent-green: #10b981;
-            --text-primary: #ffffff;
-            --text-secondary: #a1a1aa;
-            --text-tertiary: #71717a;
-            --border-color: #27272a;
-            --glow-cyan: rgba(0, 212, 255, 0.3);
-            --glow-purple: rgba(168, 85, 247, 0.3);
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
-            background: var(--bg-primary);
-            color: var(--text-primary);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        /* Animated Grid Background */
-        .bg-grid {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-image:
-                linear-gradient(var(--border-color) 1px, transparent 1px),
-                linear-gradient(90deg, var(--border-color) 1px, transparent 1px);
-            background-size: 50px 50px;
-            opacity: 0.3;
-            z-index: 0;
-            animation: gridMove 20s linear infinite;
-        }
-
-        @keyframes gridMove {
-            0% { transform: translate(0, 0); }
-            100% { transform: translate(50px, 50px); }
-        }
-
-        .container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 0 32px;
-            position: relative;
-            z-index: 1;
-        }
-
-        /* Hero Section */
-        .hero {
-            min-height: 90vh;
-            display: flex;
-            align-items: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: 20%;
-            left: 50%;
-            width: 800px;
-            height: 800px;
-            background: radial-gradient(circle, var(--glow-cyan) 0%, transparent 70%);
-            transform: translate(-50%, -50%);
-            animation: pulse 8s ease-in-out infinite;
-        }
-
-        .hero::after {
-            content: '';
-            position: absolute;
-            top: 60%;
-            right: 10%;
-            width: 600px;
-            height: 600px;
-            background: radial-gradient(circle, var(--glow-purple) 0%, transparent 70%);
-            animation: pulse 8s ease-in-out infinite 2s;
-        }
-
-        @keyframes pulse {
-            0%, 100% { opacity: 0.4; transform: scale(1); }
-            50% { opacity: 0.6; transform: scale(1.1); }
-        }
-
-        .hero-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 8px 20px;
-            background: rgba(0, 212, 255, 0.1);
-            border: 1px solid rgba(0, 212, 255, 0.3);
-            border-radius: 100px;
-            font-size: 0.9rem;
-            margin-bottom: 32px;
-            font-weight: 500;
-            color: var(--accent-cyan);
-        }
-
-        .pulse-dot {
-            width: 8px;
-            height: 8px;
-            background: var(--accent-cyan);
-            border-radius: 50%;
-            animation: pulseGlow 2s ease-in-out infinite;
-        }
-
-        @keyframes pulseGlow {
-            0%, 100% { opacity: 1; box-shadow: 0 0 8px var(--accent-cyan); }
-            50% { opacity: 0.5; box-shadow: 0 0 20px var(--accent-cyan); }
-        }
-
-        .hero-title {
-            font-size: clamp(3rem, 8vw, 6rem);
-            font-weight: 700;
-            line-height: 1.1;
-            margin-bottom: 16px;
-            letter-spacing: -0.03em;
-        }
-
-        .gradient-text {
-            background: linear-gradient(135deg, var(--accent-cyan) 0%, var(--accent-purple) 50%, var(--accent-pink) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            background-size: 200% 200%;
-            animation: gradientShift 8s ease infinite;
-        }
-
-        @keyframes gradientShift {
-            0%, 100% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-        }
-
-        .hero-role {
-            font-size: clamp(1.25rem, 3vw, 1.75rem);
-            color: var(--text-secondary);
-            margin-bottom: 24px;
-            font-weight: 500;
-        }
-
-        .hero-bio {
-            font-size: clamp(1.1rem, 2vw, 1.35rem);
-            color: var(--text-secondary);
-            max-width: 800px;
-            line-height: 1.7;
-            margin-bottom: 48px;
-        }
-
-        .highlight {
-            color: var(--accent-cyan);
-            font-weight: 600;
-            position: relative;
-        }
-
-        /* Social Links */
-        .social-links {
-            display: flex;
-            gap: 16px;
-            flex-wrap: wrap;
-        }
-
-        .social-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 12px 24px;
-            background: var(--bg-secondary);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            color: var(--text-primary);
-            text-decoration: none;
-            font-weight: 500;
-            font-size: 0.95rem;
-            transition: all 0.3s ease;
-        }
-
-        .social-link:hover {
-            transform: translateY(-2px);
-            border-color: var(--accent-cyan);
-            box-shadow: 0 8px 24px rgba(0, 212, 255, 0.2);
-        }
-
-        .social-link svg {
-            transition: transform 0.3s ease;
-        }
-
-        .social-link:hover svg {
-            transform: scale(1.1);
-        }
-
-        /* Bento Grid */
-        .bento-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 24px;
-            padding: 80px 0;
-        }
-
-        .bento-item {
-            background: var(--bg-secondary);
-            border: 1px solid var(--border-color);
-            border-radius: 24px;
-            padding: 40px;
-            transition: all 0.4s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .bento-item::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            border-radius: 24px;
-            padding: 1px;
-            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
-            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-            -webkit-mask-composite: xor;
-            mask-composite: exclude;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        .bento-item:hover::before {
-            opacity: 1;
-        }
-
-        .bento-item:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 20px 60px rgba(0, 212, 255, 0.15);
-        }
-
-        .span-2 {
-            grid-column: span 2;
-        }
-
-        @media (max-width: 1200px) {
-            .span-2 {
-                grid-column: span 1;
-            }
-        }
-
-        .section-title {
-            font-size: 1.75rem;
-            font-weight: 700;
-            margin-bottom: 32px;
-            background: linear-gradient(135deg, var(--text-primary), var(--text-secondary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        /* Expertise Cards */
-        .expertise-cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px;
-        }
-
-        .expertise-card {
-            background: var(--bg-tertiary);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 28px;
-            transition: all 0.3s ease;
-        }
-
-        .expertise-card:hover {
-            border-color: var(--accent-cyan);
-            transform: translateY(-4px);
-        }
-
-        .card-icon {
-            font-size: 2.5rem;
-            margin-bottom: 16px;
-        }
-
-        .expertise-card h3 {
-            font-size: 1.25rem;
-            font-weight: 600;
-            margin-bottom: 12px;
-            color: var(--text-primary);
-        }
-
-        .expertise-card p {
-            color: var(--text-secondary);
-            font-size: 0.95rem;
-            line-height: 1.6;
-            margin-bottom: 16px;
-        }
-
-        .tech-stack {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .tech-stack span {
-            padding: 4px 12px;
-            background: rgba(0, 212, 255, 0.1);
-            border: 1px solid rgba(0, 212, 255, 0.3);
-            border-radius: 6px;
-            font-size: 0.8rem;
-            color: var(--accent-cyan);
-            font-family: 'JetBrains Mono', monospace;
-        }
-
-        /* Stats Card */
-        .stats-card {
-            background: linear-gradient(135deg, var(--bg-secondary), var(--bg-tertiary));
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-        }
-
-        .stat-badge {
-            font-size: 4rem;
-            font-weight: 700;
-            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            line-height: 1;
-            margin-bottom: 16px;
-        }
-
-        .stats-card h3 {
-            font-size: 1.5rem;
-            margin-bottom: 12px;
-            color: var(--text-primary);
-        }
-
-        .stats-card p {
-            color: var(--text-secondary);
-            margin-bottom: 20px;
-        }
-
-        /* Publications Card */
-        .pub-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 16px;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-
-        .pub-header h3 {
-            font-size: 1.5rem;
-            color: var(--text-primary);
-        }
-
-        .conference-badges {
-            display: flex;
-            gap: 8px;
-        }
-
-        .conf-badge {
-            padding: 4px 10px;
-            background: rgba(168, 85, 247, 0.15);
-            border: 1px solid rgba(168, 85, 247, 0.4);
-            border-radius: 6px;
-            font-size: 0.75rem;
-            font-weight: 600;
-            color: var(--accent-purple);
-            font-family: 'JetBrains Mono', monospace;
-        }
-
-        .publications-card p {
-            color: var(--text-secondary);
-            margin-bottom: 20px;
-        }
-
-        .inline-link {
-            color: var(--accent-cyan);
-            text-decoration: none;
-            font-weight: 500;
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            transition: all 0.3s ease;
-        }
-
-        .inline-link:hover {
-            gap: 8px;
-            text-decoration: underline;
-        }
-
-        /* About Card */
-        .about-content {
-            display: flex;
-            flex-direction: row;
-            gap: 32px;
-            flex-wrap: wrap;
-        }
-
-        .about-card h3 {
-            font-size: 1.5rem;
-            margin-bottom: 24px;
-            color: var(--text-primary);
-        }
-
-        .about-item {
-            display: flex;
-            gap: 16px;
-            align-items: flex-start;
-            flex: 1;
-            min-width: 200px;
-        }
-
-        .about-icon {
-            font-size: 1.75rem;
-            flex-shrink: 0;
-        }
-
-        .about-item strong {
-            display: block;
-            color: var(--text-primary);
-            margin-bottom: 4px;
-            font-size: 1rem;
-        }
-
-        .about-item p {
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-        }
-
-        /* Contact Card */
-        .contact-card {
-            background: linear-gradient(135deg, rgba(0, 212, 255, 0.05), rgba(168, 85, 247, 0.05));
-        }
-
-        .contact-card h3 {
-            font-size: 1.5rem;
-            margin-bottom: 24px;
-            color: var(--text-primary);
-        }
-
-        .contact-methods {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
-
-        .contact-method {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            padding: 20px;
-            background: var(--bg-tertiary);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            text-decoration: none;
-            transition: all 0.3s ease;
-        }
-
-        .contact-method:hover {
-            border-color: var(--accent-cyan);
-            transform: translateX(4px);
-        }
-
-        .contact-icon {
-            font-size: 1.75rem;
-        }
-
-        .contact-method strong {
-            display: block;
-            color: var(--text-primary);
-            margin-bottom: 4px;
-        }
-
-        .contact-method p {
-            color: var(--accent-cyan);
-            font-size: 0.9rem;
-        }
-
-        /* Footer */
-        footer {
-            padding: 60px 0;
-            border-top: 1px solid var(--border-color);
-            margin-top: 80px;
-        }
-
-        .footer-content {
-            text-align: center;
-        }
-
-        .footer-content p {
-            color: var(--text-secondary);
-            margin-bottom: 8px;
-        }
-
-        .footer-meta {
-            font-size: 0.85rem;
-            color: var(--text-tertiary);
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .bento-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .hero {
-                min-height: 80vh;
-            }
-
-            .social-links {
-                flex-direction: column;
-            }
-
-            .social-link {
-                width: 100%;
-                justify-content: center;
-            }
-
-            .expertise-cards {
-                grid-template-columns: 1fr;
-            }
-
-            .about-content {
-                flex-direction: column;
-            }
-        }
-
-        /* Smooth animations */
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .bento-item {
-            animation: fadeInUp 0.6s ease-out backwards;
-        }
-
-        .bento-item:nth-child(1) { animation-delay: 0.1s; }
-        .bento-item:nth-child(2) { animation-delay: 0.2s; }
-        .bento-item:nth-child(3) { animation-delay: 0.3s; }
-        .bento-item:nth-child(4) { animation-delay: 0.4s; }
-        .bento-item:nth-child(5) { animation-delay: 0.5s; }
-    </style>
+    <section id="expertise">
+      <h2>Expertise</h2>
+      <dl class="skills">
+        <dt>Agents &amp; GenAI</dt>
+        <dd>Multi-agent systems, LangGraph, MCP (incl. OAuth-secured servers), A2A, AG-UI and A2UI, CodeAct and sandboxed code execution, RAG, DSPy, context engineering</dd>
+        <dt>LLM training &amp; evaluation</dt>
+        <dd>LoRA and QLoRA fine-tuning, distributed multi-GPU training, LLM-based evaluation, A/B testing of agents</dd>
+        <dt>Stack</dt>
+        <dd>Python, TypeScript, PyTorch, Hugging Face, Next.js, Kubernetes, Oracle Cloud Infrastructure (OCI)</dd>
+      </dl>
+    </section>
+
+    <section id="experience">
+      <h2>Experience</h2>
+      <ol class="timeline">
+        <li>
+          <div class="dates">Feb 2026 – Present</div>
+          <div>
+            <h3>Lead Principal Platform AI Engineer</h3>
+            <p class="where">Oracle Analytics Cloud, AI Data Platform</p>
+            <p class="desc">Building Deep Insights agents, released in Oracle Analytics Cloud in Nov 2026, on an open-protocol agent stack (A2A, AG-UI, A2UI).</p>
+          </div>
+        </li>
+        <li>
+          <div class="dates">Nov 2024 – Feb 2026</div>
+          <div>
+            <h3>Senior Principal Applied Scientist</h3>
+            <p class="where">Oracle</p>
+            <p class="desc">Ranked 1st on the DABStep leaderboard with a LangGraph multi-agent system; lifted Analytics Assistant accuracy from 78% to 92%.</p>
+          </div>
+        </li>
+        <li>
+          <div class="dates">Jun 2022 – Nov 2024</div>
+          <div>
+            <h3>Senior Manager, Applied AI</h3>
+            <p class="where">Oracle</p>
+            <p class="desc">Reached 97% precision and 83% recall in production for the Oracle Health Clinical AI Agent; led and mentored a team of applied scientists and ML engineers across Australia and the US.</p>
+          </div>
+        </li>
+        <li>
+          <div class="dates">Mar 2020 – Jun 2022</div>
+          <div>
+            <h3>Principal Applied Scientist</h3>
+            <p class="where">Oracle</p>
+            <p class="desc">Built the OCI Sentiment Analysis service from the ground up and shipped it to production.</p>
+          </div>
+        </li>
+        <li>
+          <div class="dates">2015 – 2020</div>
+          <div>
+            <h3>PhD Researcher</h3>
+            <p class="where">Monash University and CSIRO Data61, Melbourne</p>
+            <p class="desc">Developed a multi-task learning framework for NLP, with papers at top-tier AI conferences in collaboration with CSIRO Data61.</p>
+          </div>
+        </li>
+        <li>
+          <div class="dates">2012 – 2015</div>
+          <div>
+            <h3>Lead Software Engineer</h3>
+            <p class="where">NTC Company</p>
+            <p class="desc">Led an engineering team building an internet usage accounting product for hotels.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="patents">
+      <h2>Patents &amp; publications</h2>
+      <ul class="pubs">
+        <li>40 US AI patents filed or granted</li>
+        <li>Papers at ACL and NAACL</li>
+        <li>PhD in AI, Monash University (2020) · MSc AI, Sharif University of Technology</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <a href="mailto:poorya.zaremoodi@gmail.com">poorya.zaremoodi@gmail.com</a>
+    <span>© 2026</span>
+  </footer>
+
+</div>
+<script is:inline>
+  (function () {
+    var root = document.documentElement;
+    var btn = document.getElementById('themeToggle');
+    function setTheme(dark) {
+      if (dark) root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme');
+      btn.textContent = dark ? 'Light mode' : 'Dark mode';
+    }
+    setTheme(new URLSearchParams(location.search).has('dark'));
+    btn.addEventListener('click', function () { setTheme(root.getAttribute('data-theme') !== 'dark'); });
+  })();
+</script>
 </body>
 </html>
